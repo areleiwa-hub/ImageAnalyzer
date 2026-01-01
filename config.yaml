@@ -1,0 +1,32 @@
+# Image Analyzer Default Configuration
+# This tool supports multiple API endpoints:
+# - IBM Services Essentials (default): https://servicesessentials.ibm.com/apis/v3
+# - Anthropic Direct API: https://api.anthropic.com/v1
+# - Custom proxy/gateway: Your custom URL
+
+api:
+  base_url: "https://servicesessentials.ibm.com/apis/v3"
+  api_key: ""  # Set via IMAGE_ANALYZER_API_KEY, ANTHROPIC_API_KEY, or CLAUDE_API_KEY environment variable
+  timeout: 60
+  max_retries: 3
+
+image:
+  max_file_size_mb: 10
+  max_dimensions: 4096
+  supported_formats:
+    - jpg
+    - jpeg
+    - png
+    - gif
+    - webp
+    - bmp
+    - tiff
+
+output:
+  default_format: text
+  json_pretty_print: true
+  text_width: 80
+
+logging:
+  level: INFO
+  log_file: ~/.imageanalyzer/logs/analyzer.log
